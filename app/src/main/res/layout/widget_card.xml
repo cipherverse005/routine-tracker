@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="13dp"
+    android:background="@drawable/widget_bg">
+
+    <TextView
+        android:id="@+id/w_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.14"
+        android:textColor="#8FA79C"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/w_big"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#EAF6F0"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/w_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:textSize="11.5sp"
+        android:textColor="#9DB3A9"
+        android:maxLines="3"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/w_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="8dp"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/widget_progress"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/w_chart"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:scaleType="fitXY"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/r1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#D6E4DC"
+        android:visibility="gone"
+        android:text="" />
+    <TextView
+        android:id="@+id/r2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#D6E4DC"
+        android:visibility="gone"
+        android:text="" />
+    <TextView
+        android:id="@+id/r3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#D6E4DC"
+        android:visibility="gone"
+        android:text="" />
+    <TextView
+        android:id="@+id/r4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#D6E4DC"
+        android:visibility="gone"
+        android:text="" />
+    <TextView
+        android:id="@+id/r5"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#D6E4DC"
+        android:visibility="gone"
+        android:text="" />
+    <TextView
+        android:id="@+id/r6"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#D6E4DC"
+        android:visibility="gone"
+        android:text="" />
+
+    <LinearLayout
+        android:id="@+id/w_glasses"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <ImageView android:id="@+id/g1" style="@style/WGlass" />
+        <ImageView android:id="@+id/g2" style="@style/WGlass" />
+        <ImageView android:id="@+id/g3" style="@style/WGlass" />
+        <ImageView android:id="@+id/g4" style="@style/WGlass" />
+        <ImageView android:id="@+id/g5" style="@style/WGlass" />
+        <ImageView android:id="@+id/g6" style="@style/WGlass" />
+        <ImageView android:id="@+id/g7" style="@style/WGlass" />
+        <ImageView android:id="@+id/g8" style="@style/WGlass" />
+
+        <TextView
+            android:id="@+id/w_water"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:textSize="11sp"
+            android:textColor="#7FD3F7"
+            android:maxLines="2"
+            android:text="" />
+    </LinearLayout>
+</LinearLayout>

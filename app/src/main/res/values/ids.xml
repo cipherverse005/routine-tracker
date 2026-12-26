@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="alarmMsg" />
+    <item type="id" name="alarmTime" />
+    <item type="id" name="snoozeBtn" />
+    <item type="id" name="stopBtn" />
+</resources>

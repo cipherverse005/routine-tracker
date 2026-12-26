@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?><manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:maxSdkVersion="32" android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+    <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS"/>
+    <application android:allowBackup="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/AppTheme" android:usesCleartextTraffic="false">
+        <activity android:configChanges="keyboardHidden|orientation|screenSize|uiMode" android:exported="true" android:launchMode="singleTop" android:name=".MainActivity" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <receiver android:exported="false" android:name=".ReminderReceiver"/>
+        <receiver android:exported="false" android:name=".AlarmReceiver"/>
+        <service android:exported="false" android:foregroundServiceType="mediaPlayback" android:name=".AlarmService"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleInstance" android:name=".AlarmActivity" android:showWhenLocked="true" android:theme="@style/AppTheme" android:turnScreenOn="true"/>
+        <receiver android:exported="true" android:name=".BootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_rituals" android:name=".widget.W_Rituals">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_rituals"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_today" android:name=".widget.W_Today">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_today"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_water" android:name=".widget.W_Water">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_water"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_glasses" android:name=".widget.W_Glasses">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_glasses"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_streak" android:name=".widget.W_Streak">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_streak"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_month" android:name=".widget.W_Month">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_month"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_dots" android:name=".widget.W_Dots">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_dots"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_donut" android:name=".widget.W_Donut">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_donut"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_week" android:name=".widget.W_Week">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_week"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_heat" android:name=".widget.W_Heat">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_heat"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_trend" android:name=".widget.W_Trend">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_trend"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_bars" android:name=".widget.W_Bars">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_bars"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_missed" android:name=".widget.W_Missed">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_missed"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_stats" android:name=".widget.W_Stats">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_stats"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_waterweek" android:name=".widget.W_Waterweek">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_waterweek"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/wg_label_quote" android:name=".widget.W_Quote">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_quote"/>
+        </receiver>
+    </application>
+</manifest>

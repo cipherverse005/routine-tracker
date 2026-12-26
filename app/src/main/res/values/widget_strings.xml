@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_label_rituals">Rituals</string>
+    <string name="wg_desc_rituals">Today\'s rituals with tick boxes</string>
+    <string name="wg_label_today">Today</string>
+    <string name="wg_desc_today">Today\'s completion percentage</string>
+    <string name="wg_label_water">Water</string>
+    <string name="wg_desc_water">Water drunk today</string>
+    <string name="wg_label_glasses">Water glasses</string>
+    <string name="wg_desc_glasses">Tap a glass to drink</string>
+    <string name="wg_label_streak">Streak</string>
+    <string name="wg_desc_streak">Perfect-day streak</string>
+    <string name="wg_label_month">Month progress</string>
+    <string name="wg_desc_month">This month\'s progress</string>
+    <string name="wg_label_dots">Month dots</string>
+    <string name="wg_desc_dots">Every day of this month</string>
+    <string name="wg_label_donut">Today by habit</string>
+    <string name="wg_desc_donut">Today, habit by habit</string>
+    <string name="wg_label_week">This week</string>
+    <string name="wg_desc_week">Seven days of this week</string>
+    <string name="wg_label_heat">12-week heatmap</string>
+    <string name="wg_desc_heat">Twelve weeks of consistency</string>
+    <string name="wg_label_trend">30-day trend</string>
+    <string name="wg_desc_trend">Thirty-day progress line</string>
+    <string name="wg_label_bars">Habit bars</string>
+    <string name="wg_desc_bars">Each habit\'s completion this month</string>
+    <string name="wg_label_missed">Missed rituals</string>
+    <string name="wg_desc_missed">Rituals you have missed</string>
+    <string name="wg_label_stats">Quick stats</string>
+    <string name="wg_desc_stats">Perfect days, ticks, per day</string>
+    <string name="wg_label_waterweek">Water - 7 days</string>
+    <string name="wg_desc_waterweek">Water over the last seven days</string>
+    <string name="wg_label_quote">Focus</string>
+    <string name="wg_desc_quote">A line to keep you going</string>
+</resources>
