@@ -42,7 +42,7 @@ html,body{margin:0;height:100%;background:#05070c;color:#e5e7eb;font-family:syst
 
 /* landscape only: ask the rider to turn the phone sideways */
 #rotate{position:absolute;inset:0;z-index:60;background:#05070c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
-@media (orientation: portrait){ #rotate{display:flex} }
+@media (orientation: portrait){ body.riding #rotate{display:flex} }
 .rot-icon{width:54px;height:90px;border:3px solid #5eead4;border-radius:12px;animation:tilt 1.8s ease-in-out infinite}
 @keyframes tilt{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 #rotate p{margin:0;font-size:16px;color:#e2e8f0;font-weight:700}
@@ -119,13 +119,13 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
 
   <div id="start">
     <div class="start-card">
-      <div class="badge">SMART BIKE · ECS PROJECT · BUILD V4</div>
+      <div class="badge">SMART BIKE · ECS PROJECT · BUILD V4.1</div>
       <h1>Ride Vision</h1>
       <p class="lead">Your phone's camera becomes the bike's <b>front view</b>. It watches the road and warns you about anything within <b>10 m</b> ahead.</p>
       <p id="file-warn" class="msg" hidden>You opened this file from Files / Downloads. Chrome on Android does not give the camera to pages opened that way — use the hosted link instead: <a href="https://cipherverse005.github.io/routine-tracker/" style="color:#5eead4">cipherverse005.github.io/routine-tracker</a></p>
       <ol class="steps">
-        <li>Turn the phone <b>sideways (landscape)</b> and mount it on the handlebar, camera facing forward.</li>
-        <li>Tap <b>Start ride</b> and allow camera + motion access.</li>
+        <li>Mount the phone on the handlebar, camera facing forward.</li>
+        <li>Tap <b>Start ride</b> and allow camera + motion access. The ride screen is landscape only — Start ride turns the phone sideways for you (you can also turn it yourself).</li>
         <li>Hold the round <b>ACCEL</b> button (bottom right) to ride; <b>BRAKE</b> is bottom left. Tilt reads the bike lean too.</li>
       </ol>
       <label class="fov" for="fov">Camera lens field of view <output id="fov-out">65°</output>
@@ -135,7 +135,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       <button id="start-btn" class="primary" type="button">Start ride</button>
       <button id="preview-btn" class="ghost" type="button">Preview the 10 m warning</button>
       <p id="start-msg" class="msg"></p>
-      <p class="foot">Object detection: COCO-SSD (person, bicycle, car, motorcycle, bus, truck, dog, cow, horse, sheep, traffic light, stop sign…), loaded from the internet and run on the phone. Distance is estimated from the object's size in the frame — a single camera cannot measure true depth. Build v4 · 28 Dec 2026 — landscape, game buttons, HUMAN / OBJECT labels.</p>
+      <p class="foot">Object detection: COCO-SSD (person, bicycle, car, motorcycle, bus, truck, dog, cow, horse, sheep, traffic light, stop sign…), loaded from the internet and run on the phone. Distance is estimated from the object's size in the frame — a single camera cannot measure true depth. Build v4.1 · 28 Dec 2026 — start from portrait, ride in landscape.</p>
     </div>
   </div>
 </div>
@@ -578,6 +578,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     recentMin = [];
     $('start').hidden = true;
     $('hud').hidden = false;
+    document.body.classList.add('riding');
     resizeCanvas();
     lastFrame = 0;
     requestAnimationFrame(rideTick);
@@ -602,6 +603,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     window.removeEventListener('deviceorientation', onOrientation, true);
     $('hud').hidden = true;
     $('start').hidden = false;
+    document.body.classList.remove('riding');
     $('start-btn').disabled = false;
   }
 
