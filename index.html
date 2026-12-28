@@ -30,15 +30,24 @@ html,body{margin:0;height:100%;background:#05070c;color:#e5e7eb;font-family:syst
 #ai-pill.ok{border-color:#14b8a6;color:#99f6e4}
 #ai-pill.bad{border-color:#ef4444;color:#fecaca}
 
-#bottom{padding:0 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
-#controls{display:flex;gap:10px}
-.ctl{flex:1;min-height:72px;border-radius:18px;border:1px solid rgba(148,163,184,.45);background:rgba(15,23,42,.82);color:#e2e8f0;font:inherit;font-size:15px;font-weight:800;letter-spacing:.06em;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.ctl.accel{flex:1.7;background:linear-gradient(180deg,#0f766e,#0e5b56);border-color:#14b8a6;color:#ecfeff}
-.ctl.accel.held{background:linear-gradient(180deg,#2dd4bf,#0f766e);color:#042f2e}
-.ctl.brake{background:rgba(127,29,29,.85);border-color:#ef4444;color:#fee2e2}
-.ctl.brake.held{background:#b91c1c}
-#minis{display:flex;gap:8px}
-.mini{pointer-events:auto;flex:1;min-height:36px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:rgba(8,12,20,.7);color:#cbd5e1;font:inherit;font-size:12px;-webkit-tap-highlight-color:transparent}
+#bottom{padding:0 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+#controls{display:flex;justify-content:space-between;align-items:flex-end}
+.ctl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;border-radius:50%;border:1px solid rgba(148,163,184,.45);color:#e2e8f0;font:inherit;font-weight:800;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s ease-out}
+.ctl .ctl-icon{font-size:20px;line-height:1}
+.ctl .ctl-label{font-size:10px;letter-spacing:.08em}
+.ctl.accel{width:92px;height:92px;background:radial-gradient(circle at 35% 30%,#2dd4bf,#0f766e 72%);border-color:#5eead4;color:#ecfeff;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ctl.accel.held{transform:scale(.93);background:radial-gradient(circle at 35% 30%,#99f6e4,#14b8a6 72%);color:#042f2e}
+.ctl.brake{width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#f87171,#7f1d1d 72%);border-color:#fca5a5;color:#fee2e2;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ctl.brake.held{transform:scale(.93);background:#b91c1c}
+.ctl.brake .ctl-icon{font-size:15px}
+#minis{display:flex;gap:8px;justify-content:center}
+.mini{pointer-events:auto;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(148,163,184,.3);background:rgba(8,12,20,.62);color:#cbd5e1;font:inherit;font-size:11px;-webkit-tap-highlight-color:transparent}
+
+/* ---------- rotate-to-portrait guard ---------- */
+#rotate{position:absolute;inset:0;z-index:60;background:#05070c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#e2e8f0}
+#rotate .rot-icon{display:block}
+#rotate .rot-title{font-size:20px;font-weight:800}
+#rotate .rot-sub{font-size:13px;color:#94a3b8}
 
 /* ---------- warning banner ---------- */
 #banner{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:10px 14px;border-radius:12px;font-size:14px;font-weight:800;color:#fff;text-align:center;background:#b91c1c;box-shadow:0 10px 28px rgba(0,0,0,.5)}
@@ -81,21 +90,31 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       <div class="pill" id="ai-pill">AI …</div>
     </div>
     <div id="bottom">
-      <div id="controls">
-        <button id="brake-btn" class="ctl brake" type="button">BRAKE</button>
-        <button id="accel-btn" class="ctl accel" type="button">ACCELERATE</button>
-      </div>
       <div id="minis">
         <button id="flip-btn" class="mini" type="button">Flip camera</button>
         <button id="mute-btn" class="mini" type="button">Sound on</button>
         <button id="end-btn" class="mini" type="button">End ride</button>
       </div>
+      <div id="controls">
+        <button id="brake-btn" class="ctl brake" type="button" aria-label="Brake"><span class="ctl-icon" aria-hidden="true">■</span><span class="ctl-label">BRAKE</span></button>
+        <button id="accel-btn" class="ctl accel" type="button" aria-label="Accelerate"><span class="ctl-icon" aria-hidden="true">▲</span><span class="ctl-label">ACCEL</span></button>
+      </div>
     </div>
+  </div>
+
+  <div id="rotate" hidden>
+    <svg class="rot-icon" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="8" width="20" height="48" rx="4"/>
+      <path d="M10 44c0-10 5-18 14-21"/>
+      <path d="M10 34v10h10"/>
+    </svg>
+    <div class="rot-title">Rotate your phone to portrait</div>
+    <div class="rot-sub">Ride Vision runs upright only — the camera view is locked to portrait.</div>
   </div>
 
   <div id="start">
     <div class="start-card">
-      <div class="badge">SMART BIKE · ECS PROJECT · BUILD V3</div>
+      <div class="badge">SMART BIKE · ECS PROJECT · BUILD V4</div>
       <h1>Ride Vision</h1>
       <p class="lead">Your phone's camera becomes the bike's <b>front view</b>. It watches the road and warns you about anything within <b>10 m</b> ahead.</p>
       <p id="file-warn" class="msg" hidden>You opened this file from Files / Downloads. Chrome on Android does not give the camera to pages opened that way — use the hosted link instead: <a href="https://cipherverse005.github.io/routine-tracker/" style="color:#5eead4">cipherverse005.github.io/routine-tracker</a></p>
@@ -111,7 +130,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       <button id="start-btn" class="primary" type="button">Start ride</button>
       <button id="preview-btn" class="ghost" type="button">Preview the 10 m warning</button>
       <p id="start-msg" class="msg"></p>
-      <p class="foot">Object detection: COCO-SSD (person, bicycle, car, motorcycle, bus, truck, dog, cow, horse, sheep, traffic light, stop sign…), loaded from the internet and run on the phone. Distance is estimated from the object's size in the frame — a single camera cannot measure true depth. Build v3 · 25 Dec 2026.</p>
+      <p class="foot">Object detection: COCO-SSD (person, bicycle, car, motorcycle, bus, truck, dog, cow, horse, sheep, traffic light, stop sign…), loaded from the internet and run on the phone. Distance is estimated from the object's size in the frame — a single camera cannot measure true depth. Boxes are tagged HUMAN for people and OBJECT for everything else, with the class name. Build v4 · 28 Dec 2026.</p>
     </div>
   </div>
 </div>
@@ -139,7 +158,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
   var state = {
     running: false, facing: 'environment', speed: 0, accel: false, brake: false,
     lean: 0, fov: 65, sound: true, model: null, stream: null,
-    objects: [], stableMin: null, previewUntil: 0
+    objects: [], nearest: null, stableMin: null, previewUntil: 0
   };
   var recentMin = [];
   var detectToken = 0;
@@ -222,11 +241,14 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     if (nearest != null && nearest <= WARN_M) {
       level = 2;
       var m = nearest.toFixed(1);
+      var what = 'OBJECT';
+      if (previewing) what = 'HUMAN';
+      else if (state.nearest) what = state.nearest.kind === 'HUMAN' ? 'HUMAN' : 'OBJECT (' + state.nearest.cls + ')';
       var ms = state.speed / 3.6;
       if (ms > 0.3) {
-        text = 'OBJECT ' + m + ' m AHEAD · HIT IN ' + (nearest / ms).toFixed(1) + ' s';
+        text = what + ' ' + m + ' m AHEAD · HIT IN ' + (nearest / ms).toFixed(1) + ' s';
       } else {
-        text = 'OBJECT ' + m + ' m AHEAD — SLOW DOWN';
+        text = what + ' ' + m + ' m AHEAD — SLOW DOWN';
       }
     } else if (absLean >= 50) {
       level = 2;
@@ -276,12 +298,15 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       if (bh < 10) continue;                       // too small to measure reliably
       var dist = f * H / bh;
       if (!isFinite(dist)) continue;
-      objs.push({ cls: p.class, dist: dist, bbox: p.bbox, score: p.score });
+      objs.push({ cls: p.class, kind: p.class === 'person' ? 'HUMAN' : 'OBJECT', dist: dist, bbox: p.bbox, score: p.score });
     }
     state.objects = objs;
 
-    var m = null;
-    for (var j = 0; j < objs.length; j++) m = (m == null) ? objs[j].dist : Math.min(m, objs[j].dist);
+    var m = null, near = null;
+    for (var j = 0; j < objs.length; j++) {
+      if (m == null || objs[j].dist < m) { m = objs[j].dist; near = objs[j]; }
+    }
+    state.nearest = near;
     recentMin.push(m);
     if (recentMin.length > 3) recentMin.shift();
     var valid = recentMin.filter(function (v) { return v != null; });
@@ -323,7 +348,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       rr(x, y, w, h, 6 * dpr);
       ctx.stroke();
 
-      var label = o.cls + ' · ' + o.dist.toFixed(o.dist < WARN_M ? 1 : 0) + ' m';
+      var label = (o.kind === 'HUMAN' ? 'HUMAN' : 'OBJECT · ' + o.cls) + ' · ' + o.dist.toFixed(o.dist < WARN_M ? 1 : 0) + ' m';
       ctx.font = '600 ' + (12 * dpr) + 'px system-ui, sans-serif';
       var tw = ctx.measureText(label).width;
       var lh = 18 * dpr;
@@ -431,6 +456,15 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     }
     var btn = $('start-btn');
     btn.disabled = true;
+    // portrait-only ride screen: fullscreen lets Chrome lock the orientation to portrait
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      }
+    } catch (err) { console.warn('fullscreen', err); }
+    try {
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('portrait');
+    } catch (err) { console.warn('orientation lock', err); }
     try {
       await startCamera();
     } catch (err) {
@@ -475,6 +509,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     state.brake = false;
     state.speed = 0;
     state.objects = [];
+    state.nearest = null;
     state.stableMin = null;
     recentMin = [];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -483,6 +518,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     $('hud').hidden = true;
     $('start').hidden = false;
     $('start-btn').disabled = false;
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (err) {}
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (err) {}
   }
 
   /* ---------------- controls ---------------- */
@@ -524,7 +561,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
   $('preview-btn').addEventListener('click', function () {
     ensureAudio();
     state.previewUntil = performance.now() + 4000;
-    setAlarm(2, 'OBJECT 8.4 m AHEAD — SLOW DOWN');
+    setAlarm(2, 'HUMAN 8.4 m AHEAD — SLOW DOWN');
     setTimeout(function () {
       if (!state.running && performance.now() >= state.previewUntil) setAlarm(0, '');
     }, 4200);
@@ -545,7 +582,14 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     if (e.key === 'ArrowDown' || e.key === 's') { state.brake = false; $('brake-btn').classList.remove('held'); }
   });
 
-  window.addEventListener('resize', resizeCanvas);
+  function checkOrientation() {
+    $('rotate').hidden = window.innerWidth <= window.innerHeight;
+  }
+  window.addEventListener('resize', function () { resizeCanvas(); checkOrientation(); });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(function () { resizeCanvas(); checkOrientation(); }, 250);
+  });
+  checkOrientation();
   resizeCanvas();
 })();
 </script>
