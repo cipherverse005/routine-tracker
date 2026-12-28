@@ -2,8 +2,10 @@
 
 Phone-based smart bike assistant.
 
-- **index.html — Ride Vision (build v3):** phone camera = bike front view, AI object detection
-  (COCO-SSD) with a 10 m warning, ACCELERATE / BRAKE, lean sensing.
+- **index.html — Ride Vision (build v4, landscape only):** phone camera = bike front view
+  (auto-turned upright when the phone is held sideways), AI object detection (COCO-SSD)
+  with a 10 m warning, boxes labelled HUMAN or OBJECT (class), round ACCEL / BRAKE buttons,
+  lean sensing.
 - **tilt.html — Tilt alarm (build v2):** handlebar lean simulator driven by the phone's
   tilt sensor (SAFE / CAUTION / DANGER, LEDs, buzzer).
 

@@ -12,8 +12,7 @@
 [hidden]{display:none !important}
 html,body{margin:0;height:100%;background:#05070c;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden}
 #app{position:fixed;inset:0;overflow:hidden;background:#05070c}
-#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-#cam.mirror{transform:scaleX(-1)}
+#cam{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;background:#000;transform:translate(-50%,-50%)}
 #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* ---------- ride HUD ---------- */
@@ -30,35 +29,47 @@ html,body{margin:0;height:100%;background:#05070c;color:#e5e7eb;font-family:syst
 #ai-pill.ok{border-color:#14b8a6;color:#99f6e4}
 #ai-pill.bad{border-color:#ef4444;color:#fecaca}
 
-#bottom{padding:0 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
-#controls{display:flex;justify-content:space-between;align-items:flex-end}
-.ctl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;border-radius:50%;border:1px solid rgba(148,163,184,.45);color:#e2e8f0;font:inherit;font-weight:800;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s ease-out}
-.ctl .ctl-icon{font-size:20px;line-height:1}
-.ctl .ctl-label{font-size:10px;letter-spacing:.08em}
-.ctl.accel{width:92px;height:92px;background:radial-gradient(circle at 35% 30%,#2dd4bf,#0f766e 72%);border-color:#5eead4;color:#ecfeff;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.ctl.accel.held{transform:scale(.93);background:radial-gradient(circle at 35% 30%,#99f6e4,#14b8a6 72%);color:#042f2e}
-.ctl.brake{width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#f87171,#7f1d1d 72%);border-color:#fca5a5;color:#fee2e2;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.ctl.brake.held{transform:scale(.93);background:#b91c1c}
-.ctl.brake .ctl-icon{font-size:15px}
-#minis{display:flex;gap:8px;justify-content:center}
-.mini{pointer-events:auto;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(148,163,184,.3);background:rgba(8,12,20,.62);color:#cbd5e1;font:inherit;font-size:11px;-webkit-tap-highlight-color:transparent}
+/* game-style round controls */
+#controls{position:absolute;inset:0;pointer-events:none}
+.game{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:50%;display:flex;align-items:center;justify-content:center;font:inherit;font-weight:800;letter-spacing:.04em;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.game.accel{right:calc(18px + env(safe-area-inset-right));width:88px;height:88px;font-size:14px;color:#ecfeff;background:radial-gradient(circle at 35% 30%,#2dd4bf,#0f766e 70%);border:2px solid #5eead4}
+.game.accel.held{background:radial-gradient(circle at 35% 30%,#99f6e4,#14b8a6 70%);color:#042f2e;transform:scale(.94)}
+.game.brake{left:calc(18px + env(safe-area-inset-left));width:64px;height:64px;font-size:11px;color:#fee2e2;background:radial-gradient(circle at 35% 30%,#ef4444,#7f1d1d 72%);border:2px solid #f87171}
+.game.brake.held{background:radial-gradient(circle at 35% 30%,#fca5a5,#b91c1c 72%);transform:scale(.94)}
 
-/* ---------- rotate-to-portrait guard ---------- */
-#rotate{position:absolute;inset:0;z-index:60;background:#05070c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#e2e8f0}
-#rotate .rot-icon{display:block}
-#rotate .rot-title{font-size:20px;font-weight:800}
-#rotate .rot-sub{font-size:13px;color:#94a3b8}
+#minis{display:flex;gap:6px;margin-left:auto;pointer-events:auto}
+.mini{min-height:32px;padding:0 10px;border-radius:9px;border:1px solid rgba(148,163,184,.3);background:rgba(8,12,20,.72);color:#cbd5e1;font:inherit;font-size:11px;-webkit-tap-highlight-color:transparent}
+
+/* landscape only: ask the rider to turn the phone sideways */
+#rotate{position:absolute;inset:0;z-index:60;background:#05070c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+@media (orientation: portrait){ #rotate{display:flex} }
+.rot-icon{width:54px;height:90px;border:3px solid #5eead4;border-radius:12px;animation:tilt 1.8s ease-in-out infinite}
+@keyframes tilt{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotate p{margin:0;font-size:16px;color:#e2e8f0;font-weight:700}
+#rotate span{font-size:12px;color:#94a3b8}
+
+@media (orientation: landscape){
+  #topbar{padding:calc(6px + env(safe-area-inset-top)) 12px 0;gap:6px;flex-wrap:nowrap}
+  .pill{padding:4px 9px}
+  #speed-val{font-size:24px}
+  #banner{top:calc(46px + env(safe-area-inset-top));font-size:13px;padding:8px 12px}
+  #start{padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))}
+  .start-card{max-width:680px}
+  h1{font-size:24px}
+  .steps{font-size:12px}
+}
 
 /* ---------- warning banner ---------- */
-#banner{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:10px 14px;border-radius:12px;font-size:14px;font-weight:800;color:#fff;text-align:center;background:#b91c1c;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#banner{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:8px 13px;border-radius:12px;font-size:14px;font-weight:800;color:#fff;text-align:center;background:#b91c1c;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 #banner.show{display:flex}
 #banner.caution{background:#a16207}
 #banner.danger{background:#b91c1c;animation:pulse .7s ease-in-out infinite alternate}
 @keyframes pulse{from{box-shadow:0 0 0 0 rgba(239,68,68,.6),0 10px 28px rgba(0,0,0,.5)}to{box-shadow:0 0 0 12px rgba(239,68,68,0),0 10px 28px rgba(0,0,0,.5)}}
 
 /* ---------- start screen ---------- */
-#start{position:absolute;inset:0;z-index:30;overflow-y:auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(900px 520px at 50% -8%,#123a52 0%,#05070c 62%);display:flex;justify-content:center}
-.start-card{width:100%;max-width:460px;display:flex;flex-direction:column;gap:12px}
+#start{position:absolute;inset:0;z-index:30;overflow-y:auto;align-items:flex-start;padding:calc(22px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(900px 520px at 50% -8%,#123a52 0%,#05070c 62%);display:flex;justify-content:center}
+.start-card{width:100%;max-width:460px;display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
+.start-card>*{flex-shrink:0}
 .badge{align-self:flex-start;font-size:10px;letter-spacing:.14em;font-weight:700;color:#5eead4;border:1px solid rgba(45,212,191,.4);border-radius:999px;padding:4px 10px}
 h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
 .lead{margin:0;font-size:14px;line-height:1.5;color:#cbd5e1}
@@ -88,28 +99,22 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       <div class="pill" id="speed-pill"><span id="speed-val">0</span><span class="unit">km/h</span></div>
       <div class="pill" id="lean-pill">LEAN <b id="lean-val">0°</b></div>
       <div class="pill" id="ai-pill">AI …</div>
-    </div>
-    <div id="bottom">
       <div id="minis">
-        <button id="flip-btn" class="mini" type="button">Flip camera</button>
-        <button id="mute-btn" class="mini" type="button">Sound on</button>
-        <button id="end-btn" class="mini" type="button">End ride</button>
+        <button id="flip-btn" class="mini" type="button">Flip</button>
+        <button id="mute-btn" class="mini" type="button">Sound</button>
+        <button id="end-btn" class="mini" type="button">End</button>
       </div>
-      <div id="controls">
-        <button id="brake-btn" class="ctl brake" type="button" aria-label="Brake"><span class="ctl-icon" aria-hidden="true">■</span><span class="ctl-label">BRAKE</span></button>
-        <button id="accel-btn" class="ctl accel" type="button" aria-label="Accelerate"><span class="ctl-icon" aria-hidden="true">▲</span><span class="ctl-label">ACCEL</span></button>
-      </div>
+    </div>
+    <div id="controls">
+      <button id="brake-btn" class="game brake" type="button">BRAKE</button>
+      <button id="accel-btn" class="game accel" type="button">ACCEL</button>
     </div>
   </div>
 
-  <div id="rotate" hidden>
-    <svg class="rot-icon" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="22" y="8" width="20" height="48" rx="4"/>
-      <path d="M10 44c0-10 5-18 14-21"/>
-      <path d="M10 34v10h10"/>
-    </svg>
-    <div class="rot-title">Rotate your phone to portrait</div>
-    <div class="rot-sub">Ride Vision runs upright only — the camera view is locked to portrait.</div>
+  <div id="rotate" aria-hidden="true">
+    <div class="rot-icon"></div>
+    <p>Turn your phone sideways</p>
+    <span>Ride Vision is a landscape-only screen.</span>
   </div>
 
   <div id="start">
@@ -119,9 +124,9 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       <p class="lead">Your phone's camera becomes the bike's <b>front view</b>. It watches the road and warns you about anything within <b>10 m</b> ahead.</p>
       <p id="file-warn" class="msg" hidden>You opened this file from Files / Downloads. Chrome on Android does not give the camera to pages opened that way — use the hosted link instead: <a href="https://cipherverse005.github.io/routine-tracker/" style="color:#5eead4">cipherverse005.github.io/routine-tracker</a></p>
       <ol class="steps">
-        <li>Mount the phone on the handlebar, camera facing forward.</li>
+        <li>Turn the phone <b>sideways (landscape)</b> and mount it on the handlebar, camera facing forward.</li>
         <li>Tap <b>Start ride</b> and allow camera + motion access.</li>
-        <li>Hold <b>ACCELERATE</b> to ride. Tilt the phone and it reads the bike lean too.</li>
+        <li>Hold the round <b>ACCEL</b> button (bottom right) to ride; <b>BRAKE</b> is bottom left. Tilt reads the bike lean too.</li>
       </ol>
       <label class="fov" for="fov">Camera lens field of view <output id="fov-out">65°</output>
         <input type="range" id="fov" min="45" max="90" step="1" value="65">
@@ -130,7 +135,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
       <button id="start-btn" class="primary" type="button">Start ride</button>
       <button id="preview-btn" class="ghost" type="button">Preview the 10 m warning</button>
       <p id="start-msg" class="msg"></p>
-      <p class="foot">Object detection: COCO-SSD (person, bicycle, car, motorcycle, bus, truck, dog, cow, horse, sheep, traffic light, stop sign…), loaded from the internet and run on the phone. Distance is estimated from the object's size in the frame — a single camera cannot measure true depth. Boxes are tagged HUMAN for people and OBJECT for everything else, with the class name. Build v4 · 28 Dec 2026.</p>
+      <p class="foot">Object detection: COCO-SSD (person, bicycle, car, motorcycle, bus, truck, dog, cow, horse, sheep, traffic light, stop sign…), loaded from the internet and run on the phone. Distance is estimated from the object's size in the frame — a single camera cannot measure true depth. Build v4 · 28 Dec 2026 — landscape, game buttons, HUMAN / OBJECT labels.</p>
     </div>
   </div>
 </div>
@@ -158,7 +163,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
   var state = {
     running: false, facing: 'environment', speed: 0, accel: false, brake: false,
     lean: 0, fov: 65, sound: true, model: null, stream: null,
-    objects: [], nearest: null, stableMin: null, previewUntil: 0
+    objects: [], stableMin: null, previewUntil: 0,
+    rot: 0, mirror: false, nearestCls: null
   };
   var recentMin = [];
   var detectToken = 0;
@@ -220,6 +226,17 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
   }
 
   /* ---------------- lean sensor (same gravity maths as the tilt build) ---------------- */
+  /* how far the phone is turned from its natural (portrait) position, 0/90/180/270,
+     counter-clockwise positive — Android/Chrome convention. Safari reports it the
+     other way round, so iPhone is flipped back. */
+  function deviceAngle() {
+    var a = 0;
+    if (screen.orientation && typeof screen.orientation.angle === 'number') a = screen.orientation.angle;
+    else if (typeof window.orientation === 'number') a = (window.orientation + 360) % 360;
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) a = (360 - a) % 360;
+    return a;
+  }
+
   function onOrientation(e) {
     if (e.beta == null || e.gamma == null) return;
     var b = e.beta * Math.PI / 180;
@@ -227,8 +244,15 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     var ax = Math.cos(b) * Math.sin(g);
     var ay = Math.sin(b);
     var az = Math.cos(b) * Math.cos(g);
-    var deg = -Math.atan2(ax, Math.hypot(ay, az)) * 180 / Math.PI;   // left = negative
-    state.lean += (deg - state.lean) * 0.25;
+    var deg;
+    if (window.innerWidth > window.innerHeight) {
+      // landscape: the phone's long (y) axis runs across the bike, so that is the lean axis
+      var sgn = (deviceAngle() === 270) ? -1 : 1;
+      deg = sgn * Math.atan2(ay, Math.hypot(ax, az)) * 180 / Math.PI;
+    } else {
+      deg = -Math.atan2(ax, Math.hypot(ay, az)) * 180 / Math.PI;
+    }
+    state.lean += (deg - state.lean) * 0.25;      // left = negative
   }
 
   /* ---------------- ride loop: accelerator, brake, lean, alarm ---------------- */
@@ -241,14 +265,13 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     if (nearest != null && nearest <= WARN_M) {
       level = 2;
       var m = nearest.toFixed(1);
-      var what = 'OBJECT';
-      if (previewing) what = 'HUMAN';
-      else if (state.nearest) what = state.nearest.kind === 'HUMAN' ? 'HUMAN' : 'OBJECT (' + state.nearest.cls + ')';
+      var cls = previewing ? 'person' : state.nearestCls;
+      var who = cls === 'person' ? 'HUMAN' : ('OBJECT' + (cls ? ' (' + cls + ')' : ''));
       var ms = state.speed / 3.6;
       if (ms > 0.3) {
-        text = what + ' ' + m + ' m AHEAD · HIT IN ' + (nearest / ms).toFixed(1) + ' s';
+        text = who + ' ' + m + ' m AHEAD · HIT IN ' + (nearest / ms).toFixed(1) + ' s';
       } else {
-        text = what + ' ' + m + ' m AHEAD — SLOW DOWN';
+        text = who + ' ' + m + ' m AHEAD — SLOW DOWN';
       }
     } else if (absLean >= 50) {
       level = 2;
@@ -285,20 +308,45 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     return (vw / 2) / Math.tan((state.fov * Math.PI / 180) / 2);
   }
 
+  /* The detector must see the scene upright. Android sends the frame on its side in
+     landscape, so the video is copied (turned 90°) onto an offscreen canvas and the
+     model runs on that. Boxes then come back in this upright frame. */
+  var detCanvas = document.createElement('canvas');
+  var detCtx = detCanvas.getContext('2d');
+  var detScale = 1;
+
+  function grabUprightFrame() {
+    var vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh) return false;
+    var rot = state.rot;
+    var uw = rot ? vh : vw, uh = rot ? vw : vh;
+    var k = Math.min(1, 640 / Math.max(uw, uh));
+    var dw = Math.max(2, Math.round(uw * k)), dh = Math.max(2, Math.round(uh * k));
+    if (detCanvas.width !== dw || detCanvas.height !== dh) { detCanvas.width = dw; detCanvas.height = dh; }
+    detCtx.setTransform(1, 0, 0, 1, 0, 0);
+    detCtx.clearRect(0, 0, dw, dh);
+    detCtx.translate(dw / 2, dh / 2);
+    detCtx.rotate(rot * Math.PI / 180);
+    detCtx.drawImage(video, -vw * k / 2, -vh * k / 2, vw * k, vh * k);
+    detCtx.setTransform(1, 0, 0, 1, 0, 0);
+    detScale = k;
+    return true;
+  }
+
   function handleDetections(preds) {
-    var vw = video.videoWidth;
+    var vw = video.videoWidth, vh = video.videoHeight;
     if (!vw) return;
-    var f = focalPx(vw);
+    var f = focalPx(Math.max(vw, vh));             // the long side carries the wide field of view
     var objs = [];
     for (var i = 0; i < preds.length; i++) {
       var p = preds[i];
       var H = ROAD_HEIGHT[p.class];
       if (!H) continue;
-      var bh = p.bbox[3];
+      var bh = p.bbox[3] / detScale;               // back to camera pixels
       if (bh < 10) continue;                       // too small to measure reliably
       var dist = f * H / bh;
       if (!isFinite(dist)) continue;
-      objs.push({ cls: p.class, kind: p.class === 'person' ? 'HUMAN' : 'OBJECT', dist: dist, bbox: p.bbox, score: p.score });
+      objs.push({ cls: p.class, dist: dist, bbox: p.bbox, score: p.score });
     }
     state.objects = objs;
 
@@ -306,7 +354,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     for (var j = 0; j < objs.length; j++) {
       if (m == null || objs[j].dist < m) { m = objs[j].dist; near = objs[j]; }
     }
-    state.nearest = near;
+    state.nearestCls = near ? near.cls : null;
     recentMin.push(m);
     if (recentMin.length > 3) recentMin.shift();
     var valid = recentMin.filter(function (v) { return v != null; });
@@ -326,40 +374,49 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     ctx.closePath();
   }
 
+  /* upright-frame pixel (the rotated canvas the model saw) -> screen pixel.
+     The video is drawn on screen with object-fit: cover (same upright frame),
+     mirrored for the front camera. */
+  function videoToScreen(px, py) {
+    var uw = detCanvas.width || 1, uh = detCanvas.height || 1;
+    var W = canvas._cssW || window.innerWidth, H = canvas._cssH || window.innerHeight;
+    var sc = Math.max(W / uw, H / uh);
+    var ox = (W - uw * sc) / 2, oy = (H - uh * sc) / 2;
+    var sx = ox + px * sc;
+    if (state.mirror) sx = W - sx;
+    return [sx, oy + py * sc];
+  }
+
   function drawOverlay(objs) {
-    var cw = canvas.width, ch = canvas.height;
-    ctx.clearRect(0, 0, cw, ch);
-    var vw = video.videoWidth || 1, vh = video.videoHeight || 1;
-    var s = Math.max(cw / vw, ch / vh);           // object-fit: cover
-    var ox = (cw - vw * s) / 2, oy = (ch - vh * s) / 2;
     var dpr = canvas._dpr || 1;
+    var W = canvas._cssW || window.innerWidth, H = canvas._cssH || window.innerHeight;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);              // draw in CSS pixels
+    ctx.clearRect(0, 0, W, H);
 
     for (var i = 0; i < objs.length; i++) {
-      var o = objs[i];
-      var x = ox + o.bbox[0] * s;
-      var y = oy + o.bbox[1] * s;
-      var w = o.bbox[2] * s;
-      var h = o.bbox[3] * s;
-      if (state.facing === 'user') x = cw - x - w;    // mirrored preview
+      var o = objs[i], b = o.bbox;
+      var p1 = videoToScreen(b[0], b[1]);
+      var p2 = videoToScreen(b[0] + b[2], b[1] + b[3]);
+      var x = Math.min(p1[0], p2[0]), y = Math.min(p1[1], p2[1]);
+      var w = Math.abs(p2[0] - p1[0]), h = Math.abs(p2[1] - p1[1]);
 
       var color = o.dist <= WARN_M ? '#ef4444' : (o.dist <= 20 ? '#eab308' : '#22c55e');
-      ctx.lineWidth = 2.5 * dpr;
+      ctx.lineWidth = 2.5;
       ctx.strokeStyle = color;
-      rr(x, y, w, h, 6 * dpr);
+      rr(x, y, w, h, 6);
       ctx.stroke();
 
-      var label = (o.kind === 'HUMAN' ? 'HUMAN' : 'OBJECT · ' + o.cls) + ' · ' + o.dist.toFixed(o.dist < WARN_M ? 1 : 0) + ' m';
-      ctx.font = '600 ' + (12 * dpr) + 'px system-ui, sans-serif';
+      var label = (o.cls === 'person' ? 'HUMAN' : 'OBJECT (' + o.cls + ')') + ' · ' + o.dist.toFixed(o.dist < WARN_M ? 1 : 0) + ' m';
+      ctx.font = '600 12px system-ui, sans-serif';
       var tw = ctx.measureText(label).width;
-      var lh = 18 * dpr;
-      var lw = tw + 12 * dpr;
-      var lx = Math.min(Math.max(0, x), Math.max(0, cw - lw));     // keep the label on screen
-      var ly = Math.min(Math.max(0, y - lh), Math.max(0, ch - lh));
+      var lh = 18, lw = tw + 12;
+      var lx = Math.min(Math.max(0, x), Math.max(0, W - lw));     // keep the label on screen
+      var ly = Math.min(Math.max(0, y - lh), Math.max(0, H - lh));
       ctx.fillStyle = color;
-      rr(lx, ly, lw, lh, 4 * dpr);
+      rr(lx, ly, lw, lh, 4);
       ctx.fill();
       ctx.fillStyle = '#0b1220';
-      ctx.fillText(label, lx + 6 * dpr, ly + 13 * dpr);
+      ctx.fillText(label, lx + 6, ly + 13);
     }
   }
 
@@ -367,8 +424,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     if (!state.running || token !== detectToken) return;
     if (state.model && video.readyState >= 2 && video.videoWidth) {
       try {
-        var preds = await state.model.detect(video, 20, 0.4);
-        if (state.running && token === detectToken) handleDetections(preds);
+        if (grabUprightFrame()) {
+          var preds = await state.model.detect(detCanvas, 20, 0.4);
+          if (state.running && token === detectToken) handleDetections(preds);
+        }
       } catch (err) { console.warn('detect failed', err); }
     }
     if (state.running && token === detectToken) setTimeout(function () { detectLoop(token); }, 30);
@@ -408,8 +467,25 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     });
     state.stream = stream;
     video.srcObject = stream;
-    video.classList.toggle('mirror', state.facing === 'user');
     await video.play();
+    applyVideoTransform();
+  }
+
+  /* Android Chrome sends the camera frames in the phone's natural (portrait) frame,
+     so in landscape the picture arrives on its side: turn the video 90° and swap
+     its width/height so it still covers the screen. */
+  function applyVideoTransform() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var rot = 0;
+    if (W > H && video.videoHeight > video.videoWidth) {
+      rot = (deviceAngle() === 270) ? -90 : 90;
+    }
+    state.rot = rot;
+    state.mirror = (state.facing === 'user');
+    var ew = rot ? H : W, eh = rot ? W : H;
+    video.style.width = ew + 'px';
+    video.style.height = eh + 'px';
+    video.style.transform = 'translate(-50%,-50%)' + (state.mirror ? ' scaleX(-1)' : '') + (rot ? ' rotate(' + rot + 'deg)' : '');
   }
 
   function resizeCanvas() {
@@ -419,6 +495,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     canvas._dpr = dpr;
+    canvas._cssW = w;
+    canvas._cssH = h;
     if (!state.running) ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
@@ -447,7 +525,24 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
   if (location.protocol === 'file:') $('file-warn').hidden = false;
 
   /* ---------------- start / end ride ---------------- */
+  /* keep the ride screen in landscape: lock the screen orientation (Chrome needs
+     fullscreen for that), and if it is refused the rotate prompt still asks. */
+  function lockLandscape() {
+    try {
+      if (!screen.orientation || !screen.orientation.lock) return;
+      var p = screen.orientation.lock('landscape');
+      if (p && p.catch) p.catch(function () {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().then(function () {
+            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function (e) { console.warn('orientation lock', e); });
+          }).catch(function (e) { console.warn('fullscreen', e); });
+        }
+      });
+    } catch (err) { console.warn('orientation lock', err); }
+  }
+
   async function startRide() {
+    lockLandscape();
     var msg = $('start-msg');
     msg.textContent = '';
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -456,15 +551,6 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     }
     var btn = $('start-btn');
     btn.disabled = true;
-    // portrait-only ride screen: fullscreen lets Chrome lock the orientation to portrait
-    try {
-      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-        await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-      }
-    } catch (err) { console.warn('fullscreen', err); }
-    try {
-      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('portrait');
-    } catch (err) { console.warn('orientation lock', err); }
     try {
       await startCamera();
     } catch (err) {
@@ -509,7 +595,6 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     state.brake = false;
     state.speed = 0;
     state.objects = [];
-    state.nearest = null;
     state.stableMin = null;
     recentMin = [];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -518,8 +603,6 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     $('hud').hidden = true;
     $('start').hidden = false;
     $('start-btn').disabled = false;
-    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (err) {}
-    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (err) {}
   }
 
   /* ---------------- controls ---------------- */
@@ -561,7 +644,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
   $('preview-btn').addEventListener('click', function () {
     ensureAudio();
     state.previewUntil = performance.now() + 4000;
-    setAlarm(2, 'HUMAN 8.4 m AHEAD — SLOW DOWN');
+    setAlarm(2, 'OBJECT 8.4 m AHEAD — SLOW DOWN');
     setTimeout(function () {
       if (!state.running && performance.now() >= state.previewUntil) setAlarm(0, '');
     }, 4200);
@@ -582,14 +665,11 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em;color:#f8fafc}
     if (e.key === 'ArrowDown' || e.key === 's') { state.brake = false; $('brake-btn').classList.remove('held'); }
   });
 
-  function checkOrientation() {
-    $('rotate').hidden = window.innerWidth <= window.innerHeight;
-  }
-  window.addEventListener('resize', function () { resizeCanvas(); checkOrientation(); });
-  window.addEventListener('orientationchange', function () {
-    setTimeout(function () { resizeCanvas(); checkOrientation(); }, 250);
-  });
-  checkOrientation();
+  function relayout() { resizeCanvas(); applyVideoTransform(); }
+  window.addEventListener('resize', relayout);
+  window.addEventListener('orientationchange', function () { setTimeout(relayout, 250); });
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', relayout);
+  video.addEventListener('loadedmetadata', applyVideoTransform);
   resizeCanvas();
 })();
 </script>
