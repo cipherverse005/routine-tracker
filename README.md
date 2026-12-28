@@ -7,5 +7,5 @@ Phone-based smart bike assistant.
 - **tilt.html — Tilt alarm (build v2):** handlebar lean simulator driven by the phone's
   tilt sensor (SAFE / CAUTION / DANGER, LEDs, buzzer).
 
-Open over HTTPS: https://cipherverse005.github.io/smart-bike-ride-vision/
+Open over HTTPS: https://cipherverse005.github.io/routine-tracker/
 (camera and motion sensors need HTTPS — a page opened from Files/Downloads is blocked by Chrome).
